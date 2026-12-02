@@ -69,16 +69,15 @@ export default function Footer() {
             <Link key={t.href} href={t.href} className="hover:text-white">{t.label}</Link>
           ))}
         </div>
-        <p className="flex items-center gap-2">
+        <p>
           Designed &amp; Developed by{" "}
           <a
             href="https://www.serenod.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-white underline underline-offset-2 transition-colors hover:text-sky-2"
+            className="text-white underline underline-offset-2 transition-colors hover:text-sky-2"
             style={{ fontFamily: '"Clash Display", sans-serif', fontWeight: 700 }}
           >
-            <Image src="/brand/serenode-mark.png" alt="" width={12} height={16} className="h-4 w-auto" />
             SERENODE
           </a>
         </p>
