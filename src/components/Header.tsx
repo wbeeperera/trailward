@@ -13,6 +13,14 @@ export default function Header() {
   const [toursOpen, setToursOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Transparent over the photo banner at the top of every page; solid once scrolled
+  // (or while the mobile menu is open).
+  const solid = scrolled || mobileOpen;
+  const linkClass = (active: boolean) =>
+    `transition-colors ${solid ? "hover:text-blue" : "hover:text-white"} ${
+      active ? (solid ? "text-blue" : "text-white") : solid ? "" : "text-white/80"
+    }`;
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -22,21 +30,40 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
-        scrolled || mobileOpen ? "shadow-[0_8px_30px_-12px_rgba(11,29,64,0.18)]" : ""
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300 ${
+        solid
+          ? "bg-white/95 shadow-[0_8px_30px_-12px_rgba(11,29,64,0.18)] backdrop-blur-md"
+          : "bg-gradient-to-b from-deep/50 to-transparent text-white"
       }`}
     >
       <div className="flex h-20 items-stretch">
         <Link
           href="/"
-          className="flex items-center border-r border-line px-6 md:px-12"
+          className="flex items-center px-6 md:px-12"
           aria-label="Trailward home"
         >
-          <Image src="/brand/logo-blue.png" alt="Trailward" width={150} height={29} priority />
+          <span className="relative block">
+            <Image
+              src="/brand/logo-blue.png"
+              alt="Trailward"
+              width={150}
+              height={29}
+              priority
+              className={`transition-opacity duration-300 ${solid ? "opacity-100" : "opacity-0"}`}
+            />
+            <Image
+              src="/brand/logo-light.png"
+              alt=""
+              width={150}
+              height={29}
+              priority
+              className={`absolute inset-0 transition-opacity duration-300 ${solid ? "opacity-0" : "opacity-100"}`}
+            />
+          </span>
         </Link>
 
         <nav className="ml-auto hidden items-center gap-9 pr-12 text-[15px] font-medium lg:flex" aria-label="Main">
-          <Link href="/" className={`transition-colors hover:text-blue ${isActive("/") ? "text-blue" : ""}`}>
+          <Link href="/" className={linkClass(isActive("/"))}>
             Home
           </Link>
 
@@ -47,7 +74,7 @@ export default function Header() {
           >
             <button
               type="button"
-              className={`flex items-center gap-1.5 transition-colors hover:text-blue ${isActive("/tours") ? "text-blue" : ""}`}
+              className={`flex items-center gap-1.5 ${linkClass(isActive("/tours"))}`}
               aria-expanded={toursOpen}
               aria-haspopup="true"
               onClick={() => setToursOpen((v) => !v)}
@@ -62,7 +89,7 @@ export default function Header() {
                 toursOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
               }`}
             >
-              <ul className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-2xl shadow-ink/10">
+              <ul className="overflow-hidden rounded-2xl border border-line bg-white p-2 text-ink shadow-2xl shadow-ink/10">
                 {nav.tours.map((t) => (
                   <li key={t.href}>
                     <Link
@@ -79,7 +106,7 @@ export default function Header() {
           </div>
 
           {nav.links.map((l) => (
-            <Link key={l.href} href={l.href} className={`transition-colors hover:text-blue ${isActive(l.href) ? "text-blue" : ""}`}>
+            <Link key={l.href} href={l.href} className={linkClass(isActive(l.href))}>
               {l.label}
             </Link>
           ))}
@@ -93,8 +120,8 @@ export default function Header() {
           onClick={() => setMobileOpen((v) => !v)}
         >
           <span className="relative block h-3 w-6">
-            <span className={`absolute left-0 h-0.5 w-6 bg-ink transition-all ${mobileOpen ? "top-1.5 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-0.5 w-6 bg-ink transition-all ${mobileOpen ? "top-1.5 -rotate-45" : "top-3"}`} />
+            <span className={`absolute left-0 h-0.5 w-6 transition-all ${solid ? "bg-ink" : "bg-white"} ${mobileOpen ? "top-1.5 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-0.5 w-6 transition-all ${solid ? "bg-ink" : "bg-white"} ${mobileOpen ? "top-1.5 -rotate-45" : "top-3"}`} />
           </span>
         </button>
       </div>

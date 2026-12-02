@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import Link from "next/link";
 import SectionLabel from "@/components/SectionLabel";
 import { tourCategories } from "@/data/site";
@@ -27,11 +28,11 @@ export default function Tours() {
             <div className="relative aspect-[4/5] overflow-hidden">
               <Image
                 src={t.image}
+                style={focus(t.image)}
                 alt={t.alt}
                 fill
                 sizes="(min-width: 768px) 33vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
-                style={"position" in t ? { objectPosition: t.position } : undefined}
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent p-6 pt-24 text-white">
                 <p className="max-w-xs text-[15px] text-white/90">{t.blurb}</p>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import Link from "next/link";
 import { contact, footerImage, nav } from "@/data/site";
 
@@ -13,7 +14,7 @@ export default function Footer() {
   return (
     <footer className="bg-deep px-6 pt-24 text-white md:px-12">
       <div className="relative aspect-[16/7] overflow-hidden md:aspect-[16/5]">
-        <Image src={footerImage.image} alt={footerImage.alt} fill sizes="100vw" className="object-cover" />
+        <Image src={footerImage.image} style={focus(footerImage.image)} alt={footerImage.alt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-deep/75 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12">
           <p className="headline max-w-xl text-3xl md:text-5xl">Planning a group trip to Sri Lanka?</p>

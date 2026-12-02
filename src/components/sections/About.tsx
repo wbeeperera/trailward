@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import SectionLabel from "@/components/SectionLabel";
 import { about } from "@/data/site";
 
@@ -15,7 +16,7 @@ export default function About() {
 
       <div className="mt-16 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[560px]">
-          <Image src={about.image} alt={about.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <Image src={about.image} style={focus(about.image)} alt={about.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col">
           <p className="text-2xl font-medium leading-snug tracking-tight text-deep md:text-[28px]">

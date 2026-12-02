@@ -1,7 +1,7 @@
 // Tour content taken from the Trailward itinerary documents
 // (Educational Tour, Leisure Tour, Sports Tours).
 
-const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
+import { unsplash as u } from "@/lib/unsplash";
 
 export type CategoryKey = "educational" | "sports" | "leisure";
 
@@ -68,8 +68,8 @@ export const categories: {
     headline: "Compete, train and explore across the island",
     intro:
       "Competitive fixtures against local schools and clubs, professional venues and coaching, combined with cultural landmarks, wildlife and adventure. Five sports, each with its own tour.",
-    image: u("1593341646782-e0b495cff86d"),
-    alt: "A cricket batsman playing a shot",
+    image: "/images/gallery/cricket-fist-bump.jpg",
+    alt: "Two young batsmen bumping gloves mid-innings on a cricket ground",
     points: [
       { title: "Real fixtures", text: "Matches against local opposition at school, university and club grounds." },
       { title: "Beyond the game", text: "Sigiriya, Kandy, safaris, rafting and the southern coast between matches." },
@@ -84,8 +84,8 @@ export const categories: {
     headline: "The island at your own pace",
     intro:
       "Sunset climbs, mountain hikes, the famous hill-country train, safaris and slow days on the south coast. Adventure and rest in the right balance.",
-    image: u("1566296314736-6eaac1ca0cb9"),
-    alt: "A blue train crossing the Nine Arches Bridge in Ella",
+    image: "/images/gallery/beach-pool-sunset.jpg",
+    alt: "A pool beneath palm trees beside the beach at sunset",
     points: [
       { title: "Adventure", text: "Pidurangala at sunset, the Knuckles range, a mega zipline and surf lessons." },
       { title: "Iconic journeys", text: "The scenic train from Nanu Oya to Ella and a jeep safari in Udawalawe." },
@@ -148,8 +148,8 @@ export const tours: Tour[] = [
     places: ["Negombo", "Sigiriya", "Kandy", "Ella", "Udawalawe", "Mirissa", "Galle", "Colombo"],
     idealFor: ["Groups & families", "Adventure travellers", "Post-tour extensions"],
     keyFact: "Scenic train to Ella + Udawalawe jeep safari",
-    image: u("1704797389166-c7dac99fc633"),
-    alt: "A traveller looking out from the door of a hill-country train",
+    image: "/images/gallery/sigiriya-view-hotel.jpg",
+    alt: "A hotel pool in the forest with Sigiriya Lion Rock on the horizon",
     highlights: [
       "Airport transfers",
       "Negombo Lagoon boat tour",
@@ -290,8 +290,8 @@ export const tours: Tour[] = [
     places: ["Colombo", "Sigiriya", "Kurunegala", "Kandy", "Kitulgala", "Hikkaduwa", "Galle"],
     idealFor: ["School teams", "Club teams", "Youth cricket tours", "Elite development squads"],
     keyFact: "5 matches + professional training session",
-    image: u("1531415074968-036ba1b575da"),
-    alt: "A red cricket ball resting on the grass",
+    image: "/images/gallery/cricket-fist-bump.jpg",
+    alt: "Two young batsmen bumping gloves mid-innings on a cricket ground",
     highlights: [
       "5 competitive cricket matches",
       "Professional training session in Colombo",

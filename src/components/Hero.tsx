@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { focus } from "@/lib/focus";
 import { useEffect, useState } from "react";
 import { heroSlides } from "@/data/site";
 
@@ -20,6 +20,8 @@ export default function Hero() {
         <Image
           key={s.image}
           src={s.image}
+          style={"position" in s ? { objectPosition: s.position } : focus(s.image)}
+          quality={"quality" in s ? s.quality : undefined}
           alt={s.alt}
           fill
           priority={i === 0}
@@ -35,17 +37,9 @@ export default function Hero() {
         <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.3em] text-white/80">
           Sports <span className="text-sky-2">•</span> Education <span className="text-sky-2">•</span> Leisure
         </p>
-        <h1 className="display text-[22vw] md:text-[15vw] xl:text-[13rem]">Sri Lanka</h1>
-        <p className="headline mx-auto mt-6 max-w-3xl text-balance text-2xl md:text-4xl">
+        <h1 className="headline mx-auto max-w-3xl text-balance text-2xl md:text-4xl">
           Travel with purpose. Fixtures, field trips and adventures for groups, planned end to end.
-        </p>
-        <Link
-          href="/#tours"
-          className="mt-10 inline-flex items-center gap-4 rounded-full bg-white py-4 pl-8 pr-6 font-semibold text-deep transition-colors hover:bg-blue hover:text-white"
-        >
-          Explore Tours
-          <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-blue text-xs text-white">→</span>
-        </Link>
+        </h1>
 
         {/* Category indicator, one per slide */}
         <div className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-4 text-left">

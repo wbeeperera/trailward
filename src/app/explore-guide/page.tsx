@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import PageHero from "@/components/PageHero";
 import SectionLabel from "@/components/SectionLabel";
-import ContactBand from "@/components/ContactBand";
 import { essentials, etiquette, food, landmarks, seasons } from "@/data/guide";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function ExploreGuidePage() {
   return (
     <main>
       <PageHero
-        image="https://images.unsplash.com/photo-1783125385922-71933038f814"
+        image="/images/gallery/galle-clock-tower.jpg"
         alt="People sitting on the ramparts of Galle Fort near the clock tower"
         eyebrow="Explore Guide"
         title="Know before you go"
@@ -80,7 +80,7 @@ export default function ExploreGuidePage() {
           {landmarks.map((l) => (
             <article key={l.name}>
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={l.image} alt={l.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                <Image src={l.image} style={focus(l.image)} alt={l.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
               <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-blue">{l.region}</p>
               <h3 className="headline mt-2 text-2xl text-deep">{l.name}</h3>
@@ -112,7 +112,7 @@ export default function ExploreGuidePage() {
 
       <section id="food" className="scroll-mt-40 grid bg-white lg:grid-cols-2">
         <div className="relative min-h-[360px]">
-          <Image src={food.image} alt={food.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src={food.image} style={focus(food.image)} alt={food.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="px-6 py-24 md:px-12">
           <SectionLabel>Food</SectionLabel>
@@ -130,8 +130,6 @@ export default function ExploreGuidePage() {
           </p>
         </div>
       </section>
-
-      <ContactBand title="Have a question about travelling with a group?" />
     </main>
   );
 }

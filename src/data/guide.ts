@@ -1,7 +1,7 @@
 // Content for the Explore Guide page. General travel information; worth a
 // periodic check against official sources (especially entry requirements).
 
-const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
+import { unsplash as u } from "@/lib/unsplash";
 
 export const essentials = [
   { title: "Entry requirements", text: "Most visitors need to apply online for travel authorisation before arriving. Check the current rules for your nationality on Sri Lanka's official immigration website well ahead of travel." },
@@ -39,8 +39,8 @@ export const landmarks = [
     name: "Dambulla Cave Temple",
     region: "Cultural Triangle",
     text: "Five caves filled with Buddha statues and painted ceilings, used as a place of worship for over two thousand years.",
-    image: u("1756670164679-83f5fa92d1e1"),
-    alt: "A row of golden Buddha statues inside a dimly lit cave",
+    image: "/images/gallery/dambulla-buddha.jpg",
+    alt: "A seated Buddha beneath a painted dragon arch inside Dambulla Cave Temple",
   },
   {
     name: "Temple of the Tooth Relic",
@@ -67,14 +67,14 @@ export const landmarks = [
     name: "Galle Dutch Fort",
     region: "South coast",
     text: "A walled colonial town of ramparts, a lighthouse, cafés and boutiques, a UNESCO World Heritage Site beside the cricket stadium.",
-    image: u("1783125385922-71933038f814"),
-    alt: "People on the ramparts of Galle Fort",
+    image: "/images/gallery/galle-clock-tower.jpg",
+    alt: "Travellers on the ramparts of Galle Fort beside the clock tower",
   },
 ];
 
 export const food = {
-  image: u("1742281095650-dd3c50c08772"),
-  alt: "A Sri Lankan rice and curry meal served on a leaf",
+  image: "/images/gallery/egg-hoppers.jpg",
+  alt: "Egg hoppers served with small bowls of curry and sambol",
   items: [
     { name: "Rice & curry", text: "The everyday meal: rice with several small curries, dhal and sambols." },
     { name: "Hoppers", text: "Bowl-shaped crispy pancakes, often with an egg cooked inside." },

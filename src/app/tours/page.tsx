@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { unsplash } from "@/lib/unsplash";
 import SectionLabel from "@/components/SectionLabel";
 import TourCard from "@/components/TourCard";
-import ContactBand from "@/components/ContactBand";
 import { categories, toursIn } from "@/data/tours";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function ToursPage() {
   return (
     <main>
       <PageHero
-        image="https://images.unsplash.com/photo-1612862862126-865765df2ded"
+        image={unsplash("1612862862126-865765df2ded")}
         alt="Aerial view of Sigiriya rock fortress rising above the forest"
         eyebrow="All tours"
         title="Tours with a purpose"
@@ -36,7 +37,7 @@ export default function ToursPage() {
               </Link>
             </div>
             <div className="relative aspect-[16/10] overflow-hidden">
-              <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+              <Image src={c.image} style={focus(c.image)} alt={c.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
             </div>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -48,8 +49,6 @@ export default function ToursPage() {
           </div>
         </section>
       ))}
-
-      <ContactBand />
     </main>
   );
 }

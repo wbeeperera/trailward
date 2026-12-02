@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SectionLabel from "@/components/SectionLabel";
-import ContactBand from "@/components/ContactBand";
 import Safety from "@/components/sections/Safety";
+import PhotoGallery from "@/components/PhotoGallery";
+import { staysAndExperiences } from "@/data/gallery";
 import { about, contact, included } from "@/data/site";
 import { categories, toursIn } from "@/data/tours";
 
@@ -30,8 +32,8 @@ export default function AboutPage() {
   return (
     <main>
       <PageHero
-        image="https://images.unsplash.com/photo-1544015759-237f87d55ef3"
-        alt="Aerial view of rolling tea plantations in the hill country"
+        image="/images/gallery/cycling-forest.jpg"
+        alt="A group of travellers cycling along a forest track"
         eyebrow="About Us"
         title="Journeys that build teams, minds and memories"
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
@@ -61,7 +63,7 @@ export default function AboutPage() {
           {categories.map((c) => (
             <Link key={c.key} href={c.href} className="group bg-white">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={c.image} alt={c.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={c.image} style={focus(c.image)} alt={c.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-8">
                 <div className="flex items-baseline justify-between">
@@ -96,6 +98,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <PhotoGallery
+        label="Stays & experiences"
+        title="Where you'll stay and what you'll do"
+        intro="A taste of the hotels, food and experiences that make up a Trailward tour, from colonial-era rooms to river safaris and village life."
+        photos={staysAndExperiences}
+        tone="sky"
+      />
+
       <Safety />
 
       {/* Community partners */}
@@ -126,16 +136,15 @@ export default function AboutPage() {
         </div>
         <div className="relative min-h-[320px]">
           <Image
-            src="https://images.unsplash.com/photo-1519566335946-e6f65f0f4fdf"
-            alt="Stilt fishermen in the sea off Sri Lanka's south-west coast"
+            src="/images/gallery/bullock-cart-driver.jpg"
+            style={focus("/images/gallery/bullock-cart-driver.jpg")}
+            alt="A bullock-cart driver on a village track"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
       </section>
-
-      <ContactBand title="Talk to our team" />
     </main>
   );
 }

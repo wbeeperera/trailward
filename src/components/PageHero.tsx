@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { focus } from "@/lib/focus";
 import Link from "next/link";
 
 type Crumb = { label: string; href?: string };
@@ -22,7 +23,7 @@ export default function PageHero({
 }) {
   return (
     <section className="relative flex min-h-[72svh] items-end overflow-hidden text-white">
-      <Image src={image} alt={alt} fill priority sizes="100vw" className="object-cover" />
+      <Image src={image} style={focus(image)} alt={alt} fill priority sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-b from-deep/60 via-deep/25 to-deep/90" />
 
       <div className="relative w-full px-6 pb-14 pt-36 md:px-12">

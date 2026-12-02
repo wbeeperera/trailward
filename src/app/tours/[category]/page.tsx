@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import PageSkeleton from "@/components/PageSkeleton";
+import PhotoGallery from "@/components/PhotoGallery";
+import { leisureHighlights } from "@/data/gallery";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import SectionLabel from "@/components/SectionLabel";
 import TourCard from "@/components/TourCard";
-import ContactBand from "@/components/ContactBand";
 import { categories, getCategory, toursIn } from "@/data/tours";
 
 type Props = { params: Promise<{ category: string }> };
@@ -60,6 +61,15 @@ async function CategoryContent({ params }: Props) {
         </div>
       </section>
 
+      {c.key === "leisure" && (
+        <PhotoGallery
+          label="The leisure side of Sri Lanka"
+          title="Slow down"
+          intro="Lagoon boat trips, rooms by the sea, long dinners and Ayurveda. The moments between the adventures."
+          photos={leisureHighlights}
+        />
+      )}
+
       <section className="bg-sky px-6 py-24 md:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="display text-5xl text-deep md:text-7xl">
@@ -87,8 +97,6 @@ async function CategoryContent({ params }: Props) {
           ))}
         </div>
       </section>
-
-      <ContactBand />
     </main>
   );
 }

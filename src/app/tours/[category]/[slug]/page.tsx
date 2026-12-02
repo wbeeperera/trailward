@@ -6,7 +6,6 @@ import PageHero from "@/components/PageHero";
 import SectionLabel from "@/components/SectionLabel";
 import TourCard from "@/components/TourCard";
 import RouteMap from "@/components/RouteMap";
-import ContactBand from "@/components/ContactBand";
 import { getCategory, getTour, tours, type Day } from "@/data/tours";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -159,8 +158,6 @@ async function TourContent({ params }: Props) {
           ))}
         </div>
       </section>
-
-      <ContactBand title={`Want to adapt the ${tour.shortTitle.toLowerCase()} for your group?`} />
     </main>
   );
 }

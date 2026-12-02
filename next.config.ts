@@ -4,8 +4,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    loader: "custom",
-    loaderFile: "./src/lib/image-loader.ts",
+    // Placeholder photos still come from Unsplash; Trailward's own photos are local.
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+    qualities: [75, 90],
   },
   turbopack: {
     rules: {

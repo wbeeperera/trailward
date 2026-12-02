@@ -1,7 +1,7 @@
 // All home-page content lives here so copy and images can be edited in one place.
 // Images are free-to-use Unsplash photos — swap the IDs for Trailward's own photography when available.
 
-const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
+import { unsplash as u } from "@/lib/unsplash";
 
 export const contact = {
   addressLines: ["454/7, Galle Road, Horethuduwa,", "Keselwatta, Panadura, Sri Lanka"],
@@ -27,8 +27,12 @@ export const heroSlides = [
   {
     category: "Sports",
     caption: "Fixtures against local teams",
-    image: u("1593341646782-e0b495cff86d"),
-    alt: "A cricket batsman playing a shot on a grass pitch",
+    // Upscaled 16:9 crop of the Galle aerial, made for full-screen use.
+    image: "/images/gallery/galle-stadium-hero.jpg",
+    alt: "Aerial view of Galle International Cricket Stadium beside the ramparts of Galle Fort",
+    // Wide panorama: keep the stadium (left of centre) in frame on every screen shape.
+    position: "18% 50%",
+    quality: 90,
   },
   {
     category: "Educational",
@@ -38,9 +42,9 @@ export const heroSlides = [
   },
   {
     category: "Leisure",
-    caption: "Rail journeys through tea country",
-    image: u("1566296314736-6eaac1ca0cb9"),
-    alt: "A blue train crossing the Nine Arches Bridge in Ella",
+    caption: "Stays with a view of Sigiriya",
+    image: "/images/gallery/sigiriya-view-hotel.jpg",
+    alt: "A hotel pool in the forest with Sigiriya Lion Rock on the horizon",
   },
 ];
 
@@ -51,30 +55,29 @@ export const tourCategories = [
     href: "/tours/educational",
     image: u("1537558085311-55fc25d5167b"),
     alt: "Schoolgirls in white uniforms walking together in Sri Lanka",
-    position: "50% 85%",
     blurb: "Culture, heritage and two days of volunteering with the Foundation of Goodness.",
   },
   {
     title: "Sports Tours",
     meta: "5 Sports",
     href: "/tours/sports",
-    image: u("1593341646782-e0b495cff86d"),
-    alt: "A cricket batsman hitting the ball",
+    image: "/images/gallery/cricket-fist-bump.jpg",
+    alt: "Two young batsmen bumping gloves mid-innings on a cricket ground",
     blurb: "Cricket, rugby, hockey, football and netball fixtures against local sides.",
   },
   {
     title: "Leisure Tours",
     meta: "11 Days",
     href: "/tours/leisure",
-    image: u("1566296314736-6eaac1ca0cb9"),
-    alt: "A blue train crossing the Nine Arches Bridge in Ella",
+    image: "/images/gallery/river-boat.jpg",
+    alt: "A traveller on a boat gliding along a palm-lined river",
     blurb: "Sunset climbs, hill-country trains, safaris and slow days on the south coast.",
   },
 ];
 
 export const about = {
-  image: u("1760020052045-d1ab1631b3a1"),
-  alt: "Sigiriya Lion Rock at sunrise under pink clouds",
+  image: "/images/gallery/bullock-cart-road.jpg",
+  alt: "A bullock cart travelling along a red-earth village road",
   body: "Trailward designs group journeys across Sri Lanka for schools, clubs and curious travellers. Every itinerary pairs something purposeful — a fixture, a lesson, a community project — with the island's heritage, wildlife and coastline, planned and run by a team on the ground in Panadura.",
   stats: [
     { value: "3", label: "Tour styles: sports, educational and leisure" },
@@ -88,20 +91,14 @@ export const featuredTours = [
     title: "Sri Lanka Cricket Tour",
     category: "Sports",
     duration: "10 Days / 9 Nights",
-    route: "Colombo • Sigiriya • Kandy • Galle",
-    groupFit: "School & club teams",
-    highlight: "5 matches + pro training session",
-    image: u("1531415074968-036ba1b575da"),
-    alt: "A red cricket ball resting on the grass",
+    image: "/images/gallery/cricket-fist-bump.jpg",
+    alt: "Two young batsmen bumping gloves mid-innings on a cricket ground",
     href: "/tours/sports/cricket",
   },
   {
     title: "Educational & Volunteer Tour",
     category: "Educational",
     duration: "9 Days / 8 Nights",
-    route: "Colombo • Sigiriya • Kandy • Galle",
-    groupFit: "School groups",
-    highlight: "2 days at Foundation of Goodness",
     image: u("1665849050332-8d5d7e59afb6"),
     alt: "The Temple of the Tooth Relic in Kandy",
     href: "/tours/educational/educational-volunteer-tour",
@@ -110,20 +107,14 @@ export const featuredTours = [
     title: "Sri Lanka Adventure Itinerary",
     category: "Leisure",
     duration: "11 Days / 10 Nights",
-    route: "Negombo • Ella • Udawalawe • Mirissa",
-    groupFit: "Groups & families",
-    highlight: "Scenic train to Ella + jeep safari",
-    image: u("1704797389166-c7dac99fc633"),
-    alt: "A traveller looking out from the door of a hill-country train",
+    image: "/images/gallery/lagoon-boat-couple.jpg",
+    alt: "Two travellers on the bow of a boat looking out over a lagoon",
     href: "/tours/leisure/sri-lanka-adventure",
   },
   {
     title: "Sri Lanka Rugby Tour",
     category: "Sports",
     duration: "10 Days / 9 Nights",
-    route: "Colombo • Kandy • Passikudah • Sigiriya",
-    groupFit: "School & club rugby teams",
-    highlight: "3 match days, 6 fixtures",
     image: u("1480099225005-2513c8947aec"),
     alt: "Rugby players packing down in a scrum",
     href: "/tours/sports/rugby",
@@ -131,9 +122,10 @@ export const featuredTours = [
 ];
 
 export const included = {
-  image: u("1544015759-237f87d55ef3"),
-  alt: "Aerial view of rolling tea plantations in the hill country",
+  image: "/images/gallery/hotel-pool-dusk.jpg",
+  alt: "A colonial-style hotel and its pool lit up at dusk",
   items: ["Stays", "Transfers", "Fixtures", "Experiences"],
+  summary: "One team handles it all, so you can focus on your group.",
   body: "One team handles the whole trip — hotels, coaches, match fixtures, guides and excursions — so group leaders can focus on the group.",
   steps: [
     { n: "01", title: "Get in touch", text: "Tell us your group, dates and goals." },
@@ -155,20 +147,20 @@ export const regions: { name: Region; blurb: string; image: string; alt: string 
   {
     name: "Highland",
     blurb: "Tea estates, misty peaks and the famous Ella rail line.",
-    image: u("1578517929034-db013fd86597"),
-    alt: "Green tea hills beneath a mountain",
+    image: "/images/gallery/tea-pluckers.jpg",
+    alt: "Two travellers with woven baskets picking tea on a hillside estate",
   },
   {
     name: "Scenic",
     blurb: "National parks, waterfalls, rivers and elephant country.",
-    image: u("1609681980718-340e7f4b11d7"),
-    alt: "A waterfall falling down a lush green cliff",
+    image: "/images/gallery/lake-sunset.jpg",
+    alt: "Trees standing in a lake under a pink sunset, with hills on the horizon",
   },
   {
     name: "Coastal",
     blurb: "Surf towns, lagoons, turtle hatcheries and palm-lined beaches.",
-    image: u("1519566335946-e6f65f0f4fdf"),
-    alt: "Stilt fishermen in the shallow sea off the south coast",
+    image: "/images/gallery/beach-sunset.jpg",
+    alt: "Sunset over a palm-lined beach on the south coast",
   },
 ];
 
@@ -194,43 +186,50 @@ export const locations: { name: string; region: Region; lat: number; lon: number
 ];
 
 export const safety = {
-  intro: "Group travel for young people needs more than a good itinerary. Safety and compliance are built into every Trailward tour.",
+  intro: "Safety and compliance are built into every tour.",
   items: [
     {
       icon: "shield",
       title: "Vetted partners",
-      text: "Hotels, transport, venues and activity providers chosen and checked by our team.",
+      text: "Every hotel, coach and venue checked by us.",
     },
     {
       icon: "clipboard",
       title: "Risk assessed",
-      text: "Activity risk assessments and documentation ready for school approval processes.",
+      text: "Paperwork ready for school approval.",
     },
     {
       icon: "users",
       title: "Safeguarding first",
-      text: "Itineraries planned around supervision ratios, rest and the needs of under-18s.",
+      text: "Planned around supervision and rest.",
     },
     {
       icon: "phone",
       title: "24/7 on the ground",
-      text: "A Sri Lanka-based team on call from arrival to departure.",
+      text: "Our local team is always on call.",
     },
   ],
 };
 
 export const guide = {
   title: "The places behind every Trailward tour",
-  intro: "Our Explore Guide covers the landmarks, food and customs your group will meet along the way.",
+  intro: "Landmarks, food and customs to know before you go.",
+  chapters: [
+    { id: "essentials", title: "Essentials" },
+    { id: "when-to-go", title: "When to go" },
+    { id: "landmarks", title: "Landmarks" },
+    { id: "etiquette", title: "Etiquette" },
+    { id: "food", title: "Food" },
+  ],
   places: [
-    { name: "Galle Fort", tag: "Heritage • South coast", image: u("1783125385922-71933038f814"), alt: "People sitting on the ramparts of Galle Fort near the clock tower" },
+    { name: "Galle Fort", tag: "Heritage • South coast", image: "/images/gallery/galle-clock-tower.jpg", alt: "Travellers on the ramparts of Galle Fort beside the clock tower" },
     { name: "Temple of the Tooth", tag: "Heritage • Kandy", image: u("1665849050430-5e8c16bacf7e"), alt: "The Temple of the Tooth Relic across Kandy Lake" },
     { name: "Minneriya", tag: "Wildlife • Cultural Triangle", image: u("1533484482814-3fe2d922be89"), alt: "Elephants standing in water" },
-    { name: "Hill Country Rail", tag: "Scenic • Ella", image: u("1708174934550-5e95c7bf02d0"), alt: "A blue train winding through green forest" },
+    { name: "Hill Country Rail", tag: "Scenic • Ella", image: u("1708174934550-5e95c7bf02d0"), alt: "A view along the side of a blue train winding through green forest" },
   ],
 };
 
 export const footerImage = {
-  image: u("1580910527739-556eb89f9d65"),
-  alt: "Palm trees leaning over a quiet Sri Lankan beach",
+  image: "/images/gallery/pool-palms.jpg",
+  alt: "A resort pool framed by palm trees and blue umbrellas",
 };
