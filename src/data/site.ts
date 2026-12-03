@@ -126,7 +126,7 @@ export const included = {
   alt: "A colonial-style hotel and its pool lit up at dusk",
   items: ["Stays", "Transfers", "Fixtures", "Experiences"],
   summary: "One team handles it all, so you can focus on your group.",
-  body: "One team handles the whole trip — hotels, coaches, match fixtures, guides and excursions — so group leaders can focus on the group.",
+  body: "One team handles the whole trip hotels, coaches, match fixtures, guides and excursions so group leaders can focus on the group.",
   steps: [
     { n: "01", title: "Get in touch", text: "Tell us your group, dates and goals." },
     { n: "02", title: "Tailor", text: "We shape the itinerary and fixtures around you." },
