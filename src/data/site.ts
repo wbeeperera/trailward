@@ -78,7 +78,7 @@ export const tourCategories = [
 export const about = {
   image: "/images/gallery/bullock-cart-road.jpg",
   alt: "A bullock cart travelling along a red-earth village road",
-  body: "Trailward designs group journeys across Sri Lanka for schools, clubs and curious travellers. Every itinerary pairs something purposeful — a fixture, a lesson, a community project — with the island's heritage, wildlife and coastline, planned and run by a team on the ground in Panadura.",
+  body: "Trailward designs group journeys across Sri Lanka for schools, clubs and curious travellers. Every itinerary pairs something purposeful a fixture, a lesson, a community project with the island's heritage, wildlife and coastline, planned and run by a team on the ground in Panadura.",
   stats: [
     { value: "3", label: "Tour styles: sports, educational and leisure" },
     { value: "5", label: "Sports programmes, from cricket to netball" },

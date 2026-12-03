@@ -9,7 +9,7 @@ export default function About() {
       <div className="grid gap-8 lg:grid-cols-[1fr_3fr]">
         <SectionLabel>About Us</SectionLabel>
         <h2 className="headline max-w-5xl text-deep text-4xl md:text-6xl lg:text-7xl">
-          Not just trips — journeys that build{" "}
+          Not just trips journeys that build{" "}
           <span className="font-serif font-normal italic text-blue">teams, minds</span> and memories
         </h2>
       </div>
