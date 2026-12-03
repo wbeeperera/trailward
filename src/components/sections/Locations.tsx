@@ -7,7 +7,7 @@ import SectionLabel from "@/components/SectionLabel";
 import { locations, regions, type Region } from "@/data/site";
 import { ISLAND } from "@/lib/geo";
 
-export default function Locations() {
+export default function Locations({ videoBackground = false }: { videoBackground?: boolean }) {
   const [region, setRegion] = useState<Region | "All">("All");
 
   const counts = Object.fromEntries(
@@ -19,7 +19,25 @@ export default function Locations() {
       id="locations"
       className="relative scroll-mt-20 overflow-hidden bg-deep text-white lg:h-[calc(100svh-5rem)] lg:min-h-[600px]"
     >
-      <div className="grid lg:h-full lg:grid-cols-[1fr_1fr]">
+      {videoBackground && (
+        <>
+          <video
+            className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+            src="/videos/ocean-loop.mp4"
+            poster="/videos/ocean-loop-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+          />
+          {/* Darkens the waves so the copy and map stay readable */}
+          <div className="absolute inset-0 bg-deep/55" aria-hidden />
+        </>
+      )}
+
+      <div className="relative grid lg:h-full lg:grid-cols-[1fr_1fr]">
         {/* Copy + region list */}
         <div className="flex flex-col px-6 pb-12 pt-24 md:px-12 lg:min-h-0 lg:py-[clamp(1.5rem,4svh,3rem)]">
           <SectionLabel>Locations</SectionLabel>

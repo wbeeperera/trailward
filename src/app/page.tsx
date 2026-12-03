@@ -15,7 +15,7 @@ export default function Home() {
       <About />
       <FeaturedTours />
       <Included />
-      <Locations />
+      <Locations videoBackground />
       <Safety />
       <Guide />
     </main>

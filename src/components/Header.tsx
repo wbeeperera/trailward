@@ -94,7 +94,7 @@ export default function Header() {
                   <li key={t.href}>
                     <Link
                       href={t.href}
-                      className="flex items-center justify-between rounded-xl px-4 py-3 transition-colors hover:bg-sky hover:text-blue"
+                      className="flex items-center justify-between rounded-xl px-4 py-3 transition-colors hover:text-blue focus-visible:text-blue"
                     >
                       {t.label}
                       <span aria-hidden>→</span>

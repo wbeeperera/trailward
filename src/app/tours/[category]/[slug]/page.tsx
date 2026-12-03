@@ -135,16 +135,13 @@ async function TourContent({ params }: Props) {
 
       {/* Route map */}
       <section className="bg-sky px-6 py-24 md:px-12">
-        <div className="mb-14 grid items-end gap-6 lg:grid-cols-2">
-          <div>
-            <SectionLabel>The route</SectionLabel>
-            <h2 className="display mt-8 text-5xl text-deep md:text-6xl">Where you&apos;ll travel</h2>
-          </div>
-          <p className="max-w-lg text-mist">
+        <RouteMap route={tour.route} title={tour.shortTitle} days={tour.days}>
+          <SectionLabel>The route</SectionLabel>
+          <h2 className="display mt-8 text-5xl text-deep md:text-6xl">Where you&apos;ll travel</h2>
+          <p className="mt-6 max-w-lg text-mist">
             Stops are numbered in the order you first reach them. Travel times are approximate and depend on traffic and fixtures.
           </p>
-        </div>
-        <RouteMap route={tour.route} title={tour.shortTitle} />
+        </RouteMap>
       </section>
 
       {/* More tours */}
