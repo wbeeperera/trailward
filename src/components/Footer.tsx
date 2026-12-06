@@ -28,6 +28,13 @@ export default function Footer() {
               {contact.email}
             </a>
           </p>
+          <Link
+            href="/enquiry"
+            className="group mt-6 flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 font-semibold text-deep transition-colors hover:bg-sky-2"
+          >
+            Send an enquiry
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
         </div>
       </div>
 

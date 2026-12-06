@@ -110,6 +110,15 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
+
+          <Link
+            href="/enquiry"
+            className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${
+              solid ? "bg-blue text-white hover:bg-deep" : "bg-white text-deep hover:bg-sky-2"
+            }`}
+          >
+            Enquire
+          </Link>
         </nav>
 
         <button
@@ -143,6 +152,15 @@ export default function Header() {
                 <Link href={l.href} className="block py-2" onClick={() => setMobileOpen(false)}>{l.label}</Link>
               </li>
             ))}
+            <li className="pt-4">
+              <Link
+                href="/enquiry"
+                className="block rounded-full bg-blue px-6 py-3.5 text-center font-semibold text-white"
+                onClick={() => setMobileOpen(false)}
+              >
+                Enquire
+              </Link>
+            </li>
           </ul>
         </nav>
       )}

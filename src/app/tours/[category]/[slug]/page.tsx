@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import PageSkeleton from "@/components/PageSkeleton";
@@ -125,6 +126,13 @@ async function TourContent({ params }: Props) {
               ))}
             </ul>
           </div>
+          <Link
+            href={`/enquiry?tour=${tour.slug}`}
+            className="group mt-6 flex items-center justify-between rounded-full bg-blue px-6 py-4 font-semibold text-white transition-colors hover:bg-deep"
+          >
+            Enquire about this tour
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
         </aside>
         <ol className="border-b border-line">
           {tour.itinerary.map((d) => (
